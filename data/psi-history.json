@@ -479,6 +479,16 @@
       "avg_lcp_ms": 3737,
       "avg_fcp_ms": 936,
       "avg_tbt_ms": 89
+    },
+    {
+      "date": "2026-12-13",
+      "avg_perf": 82,
+      "avg_seo": 100,
+      "avg_a11y": 96,
+      "avg_bp": 100,
+      "avg_lcp_ms": 3336,
+      "avg_fcp_ms": 921,
+      "avg_tbt_ms": 70
     }
   ]
 }
