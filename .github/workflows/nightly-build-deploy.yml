@@ -80,6 +80,7 @@ jobs:
       # étape envoie un email d'alerte immédiat dès que la sync échoue.
       - name: Alerte email — sync WordPress échouée
         if: steps.sync_wp.outcome == 'failure'
+        continue-on-error: true
         run: |
           curl -s -X POST https://api.brevo.com/v3/smtp/email \
             -H "api-key: ${{ secrets.BREVO_API_KEY }}" \
@@ -88,7 +89,7 @@ jobs:
               "sender":  { "name": "GitHub Actions", "email": "contact@karimsaari.com" },
               "to":      [{ "email": "contact@karimsaari.com" }],
               "subject": "⚠️ Sync WordPress → Supabase échouée — karimsaari.com",
-              "textContent": "La synchronisation des articles WordPress vers Supabase (blog_posts) a échoué lors du dernier déploiement.\n\nConséquence : les nouveaux articles ne sont plus envoyés aux abonnés tant que ce problème persiste.\n\nCause probable : API WordPress injoignable depuis GitHub Actions (pare-feu ou protection anti-robots de l'hébergeur). Voir l'étape Diagnostic CMS dans les logs.\n\nLogs : https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+              "textContent": "La synchronisation des articles WordPress vers Supabase (blog_posts) a échoué lors du dernier déploiement.\n\nConséquence : les nouveaux articles ne sont plus envoyés aux abonnés tant que ce problème persiste.\n\nCause probable : API WordPress injoignable depuis GitHub Actions (pare-feu ou protection anti-robots de l’hébergeur). Voir l’étape Diagnostic CMS dans les logs.\n\nLogs : https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             }' > /dev/null
           echo "📧 Email alerte sync envoyé"
 
