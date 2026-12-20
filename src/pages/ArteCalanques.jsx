@@ -10,7 +10,7 @@ import Breadcrumb from '../components/Breadcrumb';
 
 const IMG = '/images/arte-regards-calanques-paradis-contamine-';
 const OPERATIONS = [
-  { key: 'frioul', image: 'pneus-frioul' },
+  { key: 'frioul', image: 'preparation-frioul' },
   { key: 'goudes', image: 'team-oxygen-goudes' },
 ];
 
