@@ -182,8 +182,7 @@
     <div class="section alert">
       <h2>⚠ Points importants</h2>
       <ul style="margin-top:4px">
-        <li>Ne jamais ajouter de règle HTTPS dans <code>.htaccess</code> (Cloudflare gère ça)</li>
-        <li>Si des images apparaissent cassées après déploiement → <strong>Purge Everything</strong> sur Cloudflare</li>
+        <li>Si des images apparaissent cassées après déploiement → vérifier que le fichier est bien présent sur le serveur FTP</li>
         <li>
           Le script de rattrapage pour anciens noms&nbsp;:<br>
           <code>node scripts/rename-legacy-photos.js</code> (dry-run)<br>

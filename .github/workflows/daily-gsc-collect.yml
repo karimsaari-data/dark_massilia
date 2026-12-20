@@ -37,23 +37,12 @@ jobs:
           node-version: '24'
           cache: 'npm'
 
-      - name: Installation Chrome (pour Puppeteer PDF)
-        run: |
-          wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
-          sudo sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list'
-          sudo apt-get update -q && sudo apt-get install -y google-chrome-stable
+      # Chrome est préinstallé sur ubuntu-latest (apt-key n'existe plus)
+      - name: Vérification Chrome (pour Puppeteer PDF)
+        run: google-chrome-stable --version
 
       - name: Installation des dépendances
         run: npm ci
-
-      - name: Collecte Cloudflare → Supabase
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ZONE_ID:   ${{ secrets.CLOUDFLARE_ZONE_ID }}
-          VITE_SUPABASE_URL:    ${{ secrets.VITE_SUPABASE_URL }}
-          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-          BACKFILL_DAYS:        ${{ github.event.inputs.backfill_days || '1' }}
-        run: node scripts/cloudflare-collect.js
 
       - name: Collecte GSC → Supabase
         env:
@@ -73,7 +62,7 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: node scripts/brevo-collect.js
 
-      - name: Rapport journalier (GSC + Cloudflare) → Brevo
+      - name: Rapport journalier GSC → Brevo
         if: ${{ github.event.inputs.skip_report != 'true' }}
         env:
           VITE_SUPABASE_URL:      ${{ secrets.VITE_SUPABASE_URL }}

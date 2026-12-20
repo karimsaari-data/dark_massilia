@@ -2,7 +2,7 @@
  * ga-health-check.js — Sentinelle anti-panne GA4
  *
  * Détecte les arrêts SILENCIEUX de collecte GA4 (tag bloqué par une CSP /
- * Cloudflare, conteneur GTM cassé, balise retirée…). Envoie un email Brevo
+ * CSP du .htaccess, conteneur GTM cassé, balise retirée…). Envoie un email Brevo
  * UNIQUEMENT en cas d'anomalie. Aucun bruit quand tout va bien.
  *
  * Logique : si le nombre d'utilisateurs actifs sur la fenêtre récente est
@@ -131,14 +131,14 @@ const daysAgo = (n) => fmt(new Date(Date.now() - n * 86400000));
       <tr><td style="padding:4px 16px 4px 0;color:#555">Référence ${BASELINE_DAYS} j (avant)</td>
           <td style="font-weight:700">${baseline} utilisateur(s) · ~${baselineDaily.toFixed(1)}/j</td></tr>
     </table>
-    <p><strong>Causes probables :</strong> balise GA4/GTM bloquée par une CSP ou une règle Cloudflare,
+    <p><strong>Causes probables :</strong> balise GA4/GTM bloquée par une CSP ou une règle de l'hébergeur (.htaccess),
     conteneur GTM cassé, ou tag retiré du site.</p>
     <p><strong>À vérifier :</strong></p>
     <ol style="margin:0 0 12px;padding-left:20px">
       <li>GA4 → <em>Aperçu en temps réel</em> : recharge le site, est-ce qu'un utilisateur apparaît ?</li>
       <li>Console du navigateur sur le site : une erreur <code>Content Security Policy</code> sur
           <code>googletagmanager.com</code> ?</li>
-      <li>Cloudflare → Rules → Transform Rules : la CSP autorise-t-elle toujours
+      <li>public/.htaccess : la CSP autorise-t-elle toujours
           <code>googletagmanager.com</code> et <code>google-analytics.com</code> ?</li>
     </ol>
     <p style="font-size:12px;color:#888;margin-top:16px">Sentinelle GA4 automatique · Dark Massilia ·

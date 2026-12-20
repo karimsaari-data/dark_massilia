@@ -33,7 +33,7 @@ Tout le suivi SEO est **automatisé en CI** ; ce n'est PAS récupéré en live v
 - **Collecte GSC** : `daily-gsc-collect.yml` → `scripts/gsc-collect.js` interroge l'**API Google Search Console** via un **compte de service** (secrets GitHub ; token via `get-gsc-token.js`) et stocke dans la table Supabase **`gsc_daily_queries`** (`date, query, clicks, impressions, position`).
 - **Rapports** (PDF Puppeteer → email via **Brevo** à `email@karimsaari.com`) :
   - `weekly-targets-report.yml` → `scripts/weekly-targets-report.js` = **« Dashboard Requêtes Cibles »** (30 j glissants vs période précédente ; 3 pages : KPIs+graphes / tableau détaillé / requêtes découvertes). Lundi 6h UTC, `workflow_dispatch` possible.
-  - `weekly-gsc-28day-report.yml` → `gsc-28day-report.js` ; `weekly-ga-report.yml` → `ga-report.js` ; `monthly-backlink-report.yml` → `backlink-report.js` (exports Ahrefs dans `data/gsc-links/`) ; `weekly-seo-digest.yml` → `weekly-seo-digest.js` ; `monthly-seo-crawl.yml` → `seo-crawl.js` ; `lighthouse.yml` (`.lighthouserc.json`). + reports Instagram/Facebook/Cloudflare.
+  - `weekly-gsc-28day-report.yml` → `gsc-28day-report.js` ; `weekly-ga-report.yml` → `ga-report.js` ; `monthly-backlink-report.yml` → `backlink-report.js` (exports Ahrefs dans `data/gsc-links/`) ; `weekly-seo-digest.yml` → `weekly-seo-digest.js` ; `monthly-seo-crawl.yml` → `seo-crawl.js` ; `lighthouse.yml` (`.lighthouserc.json`). + reports Instagram/Facebook. Chrome (PDF) est préinstallé sur `ubuntu-latest` : ne pas réintroduire d'installation par `apt-key`.
 
 ### Requêtes cibles suivies (`TARGET_QUERIES`, weekly-targets-report.js)
 `photographe environnemental` · `photographe environnemental marseille` · `photographie environnementale` · `photographie environnementale marseille` · `photographe sous marin marseille` · `photographe calanques` · `photographe paysages marseille` · `dark massilia` · `karim saari` · `dépollution marine marseille`
@@ -61,10 +61,8 @@ Les données GSC sont en **schéma étoile** : les tables de faits (`gsc_daily_q
 - **Inactives à débloquer** : `photographe paysages marseille` (page `/photographie-paysage-mer` existe pourtant), `dépollution marine marseille`, `dark massilia`.
 - **Plus gros levier = netlinking** : Domain Rating très bas (~1,9).
 
-### ⚠️ Cloudflare = couche d'en-têtes (CSP + cache) — pièges majeurs (corrigés juin 2026)
-Le site est derrière **Cloudflare** (`Server: cloudflare`, `CF-RAY`). **Cloudflare écrase les en-têtes HTTP de l'origine** : la CSP et le cache servis au navigateur **NE viennent PAS du `.htaccess`** (qui est overridé), mais de **règles Cloudflare**. Diagnostiquer en live : `curl -sI https://karimsaari.com/blog`.
-- **CSP** : posée par une **Response Header Transform Rule « Security Headers »** (Rules → Transform Rules). Le `.htaccess` du repo a sa propre CSP mais elle est **ignorée**. ➡️ **Pour autoriser un nouveau tiers (analytics, polices, embed…), il FAUT éditer cette règle Cloudflare**, pas le `.htaccess`. La CSP doit inclure : `script-src` + `connect-src` `googletagmanager.com google-analytics.com *.google-analytics.com *.analytics.google.com stats.g.doubleclick.net` (GA4/Signals), `style-src https://fonts.googleapis.com` (Google Fonts), `connect-src *.supabase.co cms.karimsaari.com`. **Piège vécu** : CSP introduite ~30 mai 2026 sans les domaines Google → GA4 **bloqué et muet pendant ~3 semaines**.
-- **Cache HTML** : une **Cache Rule** matchant `URI Full wildcard "*.*"` attrapait **aussi le HTML** (le « URI Full » inclut le domaine, qui contient des points) → HTML caché ~186 j → **déploiements invisibles longtemps**. Corrigé : match par **extension de fichier** (`http.request.uri.path.extension in {…}`) pour ne cacher que les assets, pas les pages (sans extension). **Après toute modif de règle Cloudflare : Purge Everything.**
+### En-têtes et cache : hébergeur Apache en direct (plus de Cloudflare)
+Cloudflare n'est plus utilisé (constaté le 20/12/2026) : le domaine pointe directement sur l'hébergeur (easy-hebergement, `Server: Apache`). La CSP, le cache et les redirections viennent de **`public/.htaccess`**. Pour autoriser un nouveau tiers (analytics, polices, embed…), éditer la CSP de ce fichier. Diagnostiquer en live : `curl -sI https://karimsaari.com/blog`. Aucune purge de cache n'est nécessaire au déploiement.
 
 ### Images blog / featured WP = CDN ShortPixel (SPIO) — ⚠️ ne PAS deviner l'extension
 ShortPixel livre en **mode CDN** : le WebP/AVIF est généré **à la volée par `spcdn.shortpixel.ai`** depuis le `.jpg`/`.png` d'origine. **Aucun fichier `.webp` n'existe sur l'origine** `cms.karimsaari.com`. Format : `https://spcdn.shortpixel.ai/spio/ret_img,q_cdnize,to_auto,s_webp:avif/cms.karimsaari.com/wp-content/uploads/…/img.jpg`.
@@ -74,7 +72,7 @@ ShortPixel livre en **mode CDN** : le WebP/AVIF est généré **à la volée par
 
 ### Sentinelle GA4 + runbook « analytics muet »
 GA4 (tag client) est **distinct** de GSC (API serveur, jamais affecté). Une panne du tag est **silencieuse**. **Sentinelle** : `daily-ga-health.yml` → `scripts/ga-health-check.js` (réutilise l'auth OAuth2 `GSC_*` + `GA_PROPERTY_ID` + Brevo de `ga-report.js`) — email d'alerte **uniquement** si 0 utilisateur sur 5 j alors que la référence 28 j en avait. Réglable via `GA_HEALTH_*`.
-- **Runbook si GA4 tombe à 0** : 1) console du site → erreur CSP sur `googletagmanager.com` ? 2) `curl -sI` → la CSP Cloudflare autorise-t-elle GA ? 3) corriger la **règle Cloudflare** (pas le repo) + Purge. Dater le trou : GA4 → Acquisition → courbe « Utilisateurs au fil du temps » sur 12 mois (chercher la falaise).
+- **Runbook si GA4 tombe à 0** : 1) console du site → erreur CSP sur `googletagmanager.com` ? 2) `curl -sI` → la CSP servie autorise-t-elle GA ? 3) corriger `public/.htaccess`. Dater le trou : GA4 → Acquisition → courbe « Utilisateurs au fil du temps » sur 12 mois (chercher la falaise).
 
 ---
 

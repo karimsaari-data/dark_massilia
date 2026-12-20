@@ -1,7 +1,7 @@
 name: Daily GA4 Health Check
 
 # Sentinelle anti-panne GA4 : détecte les arrêts silencieux de collecte
-# (tag bloqué par CSP/Cloudflare, GTM cassé…) et envoie un email Brevo
+# (tag bloqué par CSP, GTM cassé…) et envoie un email Brevo
 # UNIQUEMENT en cas d'anomalie. Léger : pas de PDF, aucune dépendance npm.
 
 on:

@@ -64,10 +64,19 @@ jobs:
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
         run: node scripts/sync-wp-to-supabase.mjs
 
+      # ── Diagnostic : le CMS répond-il depuis le runner GitHub ? ──────────────
+      - name: Diagnostic CMS
+        if: steps.sync_wp.outcome == 'failure'
+        continue-on-error: true
+        run: |
+          echo "IP du runner : $(curl -s --max-time 10 https://api.ipify.org)"
+          curl -4 -sS -o /dev/null --max-time 30 -w 'HTTP %{http_code} — %{remote_ip} — %{time_total}s\n' \
+            'https://cms.karimsaari.com/wp-json/wp/v2/posts?per_page=1'
+
       # ── 3b-bis. Filet de sécurité : alerte si la sync a échoué ────────────────
       # La sync est en continue-on-error (le déploiement du site ne doit pas être
       # bloqué par un hoquet de sync). Mais un échec silencieux a déjà gelé la
-      # synchro des articles pendant 13 jours (juin 2026, 403 Cloudflare). Cette
+      # synchro des articles pendant 13 jours (juin 2026, API WordPress en 403). Cette
       # étape envoie un email d'alerte immédiat dès que la sync échoue.
       - name: Alerte email — sync WordPress échouée
         if: steps.sync_wp.outcome == 'failure'
@@ -79,7 +88,7 @@ jobs:
               "sender":  { "name": "GitHub Actions", "email": "contact@karimsaari.com" },
               "to":      [{ "email": "contact@karimsaari.com" }],
               "subject": "⚠️ Sync WordPress → Supabase échouée — karimsaari.com",
-              "textContent": "La synchronisation des articles WordPress vers Supabase (blog_posts) a échoué lors du dernier déploiement.\n\nConséquence : les nouveaux articles ne sont plus envoyés aux abonnés tant que ce problème persiste.\n\nCause la plus fréquente : API WordPress en 403 (Cloudflare Bot Fight Mode ou règle WAF bloquant GitHub Actions) — vérifier Cloudflare > Security > Bots.\n\nLogs : https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+              "textContent": "La synchronisation des articles WordPress vers Supabase (blog_posts) a échoué lors du dernier déploiement.\n\nConséquence : les nouveaux articles ne sont plus envoyés aux abonnés tant que ce problème persiste.\n\nCause probable : API WordPress injoignable depuis GitHub Actions (pare-feu ou protection anti-robots de l'hébergeur). Voir l'étape Diagnostic CMS dans les logs.\n\nLogs : https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             }' > /dev/null
           echo "📧 Email alerte sync envoyé"
 
@@ -244,48 +253,6 @@ jobs:
 
           echo "✅ $COUNT image(s) uploadée(s)"
           node scripts/images-ftp-sync.mjs --mark-uploaded /tmp/ftp-upload-list.txt
-
-      # ── 6. Purge cache Cloudflare ────────────────────────────────────────────
-      - name: Purge cache Cloudflare
-        id: purge_cf
-        continue-on-error: true   # ne bloque pas le workflow si CF est indisponible
-        run: |
-          RESULT=$(curl -s -X POST \
-            "https://api.cloudflare.com/client/v4/zones/${{ secrets.CLOUDFLARE_ZONE_ID }}/purge_cache" \
-            -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
-            -H "Content-Type: application/json" \
-            --data '{"purge_everything":true}')
-          echo "$RESULT" | jq -r 'if .success then "✅ Cache Cloudflare purgé" else "❌ Échec: \(.errors[0].message // .errors)" end'
-          echo "$RESULT" | jq -e '.success == true' > /dev/null || exit 1
-
-      # ── 6b. Email notification purge ─────────────────────────────────────────
-      - name: Email — purge Cloudflare réussie
-        if: steps.purge_cf.outcome == 'success'
-        run: |
-          curl -s -X POST https://api.brevo.com/v3/smtp/email \
-            -H "api-key: ${{ secrets.BREVO_API_KEY }}" \
-            -H "Content-Type: application/json" \
-            --data '{
-              "sender":  { "name": "GitHub Actions", "email": "contact@karimsaari.com" },
-              "to":      [{ "email": "contact@karimsaari.com" }],
-              "subject": "✅ Déploiement réussi — cache Cloudflare purgé",
-              "textContent": "Le site karimsaari.com a été déployé et le cache Cloudflare purgé avec succès.\n\nLogs : https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            }' > /dev/null
-          echo "📧 Email succès envoyé"
-
-      - name: Email — purge Cloudflare échouée
-        if: steps.purge_cf.outcome == 'failure'
-        run: |
-          curl -s -X POST https://api.brevo.com/v3/smtp/email \
-            -H "api-key: ${{ secrets.BREVO_API_KEY }}" \
-            -H "Content-Type: application/json" \
-            --data '{
-              "sender":  { "name": "GitHub Actions", "email": "contact@karimsaari.com" },
-              "to":      [{ "email": "contact@karimsaari.com" }],
-              "subject": "⚠️ Purge cache Cloudflare échouée — karimsaari.com",
-              "textContent": "La purge automatique du cache Cloudflare a échoué lors du dernier déploiement.\n\nVérifie le token dans GitHub Secrets (CLOUDFLARE_API_TOKEN).\n\nLogs : https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            }' > /dev/null
-          echo "📧 Email alerte envoyé"
 
       # ── 7. Notification Brevo (nouveaux articles seulement) ─────────────────
       - name: Notify nouveaux articles (Brevo)
