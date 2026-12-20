@@ -55,8 +55,8 @@ const Footer = () => {
       label: t('footer.medias'),
       links: [
         { to: '/videos',                                       text: t('footer.videos') },
-        { to: '/sauver-marseille-documentaire-arte',           text: t('footer.arte') },
         { to: '/calanques-paradis-contamine-documentaire-arte', text: t('footer.arte_calanques') },
+        { to: '/sauver-marseille-documentaire-arte',           text: t('footer.arte') },
         { to: '/meduses-souveraines-oceans-documentaire-arte', text: t('footer.meduses') },
         { to: '/echappees-belles-bouches-du-rhone',            text: t('footer.echappees') },
         { to: '/blog',                                         text: t('footer.blog') },

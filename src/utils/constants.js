@@ -72,8 +72,8 @@ export const NAV_LINKS = [
     description: 'Documentaires ARTE, presse nationale, vidéos, blog et actualités sur l\'engagement environnemental à Marseille.',
     children: [
       { key: 'videos',    name: 'Vidéos & Documentaires',   path: '/videos',                                       icon: 'Video',   isHub: true, hubDesc: 'ARTE, M6, France Télévisions, YouTube' },
-      { key: 'arte',      name: 'ARTE — Sauver Marseille',  path: '/sauver-marseille-documentaire-arte',           icon: 'Tv',  sub: true },
       { key: 'arte_calanques', name: 'ARTE — Paradis contaminé', path: '/calanques-paradis-contamine-documentaire-arte', icon: 'Tv', sub: true },
+      { key: 'arte',      name: 'ARTE — Sauver Marseille',  path: '/sauver-marseille-documentaire-arte',           icon: 'Tv',  sub: true },
       { key: 'meduses',   name: 'ARTE — Méduses',           path: '/meduses-souveraines-oceans-documentaire-arte', icon: 'Tv',  sub: true },
       { key: 'echappees', name: 'Échappées Belles',         path: '/echappees-belles-bouches-du-rhone',            icon: 'Tv',  sub: true },
       { key: 'green_got', name: 'Green-Got — Méditerranée', path: '/court-metrage-green-got-mediterranee',         icon: 'Tv',  sub: true },
