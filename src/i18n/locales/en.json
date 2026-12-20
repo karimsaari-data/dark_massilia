@@ -2,7 +2,7 @@
   "arteCalanques": {
     "breadcrumb": "ARTE Regards 2026",
     "hero_title": "The Calanques, a contaminated paradise",
-    "hero_subtitle": "ARTE Regards joins Team Oxygen in Frioul and Les Goudes, where industrial legacy and plastic weigh on the Calanques.",
+    "hero_subtitle": "ARTE Regards follows a collective effort in Frioul and Les Goudes, where industrial legacy and plastic weigh on the Calanques.",
     "summary_title": "The report",
     "summary": "Every year millions of visitors walk and swim in the Calanques National Park. Few know that toxic industrial waste piled up there in the 19th and 20th centuries, at the foot of the cliffs and in the water. After residents took the matter to the administrative court, it ordered the clean-up of the contaminated sites. The report shows this legacy and what freedivers still bring up from below.",
     "broadcast": "Report by David Strüder for ARTE Regards, broadcast on 14 December 2026.",
@@ -451,7 +451,7 @@
     "radio_label": "🎙 Radio",
     "press_label": "📰 Press Review",
     "tv_items": {
-      "arte_calanques": {"label":"ARTE Regards","title":"The Calanques, a contaminated paradise","desc":"New report: clean-ups in Frioul and Les Goudes with Team Oxygen."},
+      "arte_calanques": {"label":"ARTE Regards","title":"The Calanques, a contaminated paradise","desc":"New report: collective clean-ups in Frioul and Les Goudes with several associations."},
       "echappees": {
         "label": "Green Special",
         "title": "Échappées Belles Green Special: Bouches-du-Rhône in action",

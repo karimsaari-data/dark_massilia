@@ -2,7 +2,7 @@
   "arteCalanques": {
     "breadcrumb": "ARTE Regards 2026",
     "hero_title": "Les Calanques, un paradis contaminé",
-    "hero_subtitle": "ARTE Regards embarque avec Team Oxygen au Frioul et aux Goudes, là où l’héritage industriel et le plastique pèsent sur les Calanques.",
+    "hero_subtitle": "ARTE Regards suit une action collective au Frioul et aux Goudes, là où l’héritage industriel et le plastique pèsent sur les Calanques.",
     "summary_title": "Le reportage",
     "summary": "Des millions de visiteurs viennent chaque année marcher et se baigner dans le Parc national des Calanques. Peu savent que des déchets industriels toxiques s’y sont accumulés aux XIXe et XXe siècles, au pied des falaises et dans l’eau. Saisi par des riverains, le tribunal administratif a ordonné la dépollution des sites contaminés. Le reportage montre cet héritage et ce que les apnéistes remontent encore sous la surface.",
     "broadcast": "Reportage de David Strüder pour ARTE Regards, diffusé le 14 décembre 2026.",
@@ -451,7 +451,7 @@
     "radio_label": "🎙 Radio",
     "press_label": "📰 Revue de presse",
     "tv_items": {
-      "arte_calanques": {"label":"ARTE Regards","title":"Les Calanques, un paradis contaminé","desc":"Nouveau reportage : dépollution au Frioul et aux Goudes avec Team Oxygen."},
+      "arte_calanques": {"label":"ARTE Regards","title":"Les Calanques, un paradis contaminé","desc":"Nouveau reportage : action collective de dépollution au Frioul et aux Goudes, avec plusieurs associations."},
       "echappees": {
         "label": "Spécial Green",
         "title": "Échappées Belles Spécial Green : les Bouches-du-Rhône en action",

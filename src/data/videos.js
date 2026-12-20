@@ -12,7 +12,7 @@ export const videos = [
   {
     id: 'g_GDhY4Dh34',
     title: 'Les Calanques, un paradis contaminé — ARTE Regards',
-    description: 'Reportage ARTE Regards avec Team Oxygen : dépollution au Frioul et aux Goudes',
+    description: 'Reportage ARTE Regards : action collective de dépollution au Frioul et aux Goudes',
   },
   {
     id: 'BoqO1LVcx5A',

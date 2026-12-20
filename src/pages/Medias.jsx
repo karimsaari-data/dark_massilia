@@ -235,7 +235,7 @@ const Medias = () => {
             <motion.div {...cardHover} variants={FADE_IN_UP}>
               <Link to="/calanques-paradis-contamine-documentaire-arte" className="glass-strong rounded-xl overflow-hidden border border-white/10 hover:border-ocean-teal/50 transition-all duration-300 group block h-full">
                 <div className="relative aspect-video bg-black overflow-hidden">
-                  <img src="/images/arte-regards-calanques-paradis-contamine-team-oxygen-goudes_800w.webp" alt="ARTE Regards — Les Calanques, un paradis contaminé, avec Team Oxygen" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
+                  <img src="/images/arte-regards-calanques-paradis-contamine-team-oxygen-goudes_800w.webp" alt="ARTE Regards — Les Calanques, un paradis contaminé, action collective de dépollution" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center group-hover:bg-ocean-teal/40 group-hover:border-ocean-teal/50 transition-all duration-300">
