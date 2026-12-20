@@ -219,6 +219,15 @@ const TIMELINE_ENTRIES = [
     side: 'right',
     future: true,
   },
+  {
+    period: '2026',
+    img: '/images/arte-regards-calanques-paradis-contamine-karim-saari.webp',
+    imgPosition: 'object-top',
+    link: '/calanques-paradis-contamine-documentaire-arte',
+    external: false,
+    side: 'left',
+    future: true,
+  },
 ];
 
 // Blocs galeries — 2 univers × 3 sous-sections
