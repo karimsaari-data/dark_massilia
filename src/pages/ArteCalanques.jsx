@@ -82,6 +82,10 @@ const ArteCalanques = () => {
               <p>{t('arteCalanques.summary')}</p>
             </div>
             <p className="text-xs text-text-muted italic mt-8">{t('arteCalanques.broadcast')}</p>
+            <a href="https://www.arte.tv/fr/videos/129973-022-A/arte-regards/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-3 text-ocean-teal underline underline-offset-4">
+              {t('arteCalanques.arte_cta')}
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            </a>
           </motion.div>
         </motion.div>
 
