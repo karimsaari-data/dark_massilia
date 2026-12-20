@@ -174,6 +174,19 @@ const Videos = () => {
             </Link>
           </motion.div>
 
+          {/* ARTE Regards 2026 */}
+          <motion.div variants={FADE_IN_UP} className="glass-strong rounded-3xl p-8 border border-ocean-teal/20 flex flex-col gap-4">
+            <div className="flex-1">
+              <p className="text-xs font-semibold text-ocean-teal uppercase tracking-widest mb-2">ARTE Regards · 2026</p>
+              <h2 className="text-xl font-bold text-white mb-3">{t('arteCalanques.hero_title')}</h2>
+              <p className="text-text-secondary leading-relaxed text-sm">{t('arteCalanques.hero_subtitle')}</p>
+            </div>
+            <Link to="/calanques-paradis-contamine-documentaire-arte" className="btn-primary inline-flex items-center gap-2 self-start">
+              {t('arteCalanques.videos_cta')}
+              <ExternalLink className="w-4 h-4" />
+            </Link>
+          </motion.div>
+
           {/* Méduses */}
           <motion.div
             variants={FADE_IN_UP}

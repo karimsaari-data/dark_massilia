@@ -10,6 +10,11 @@
 // directement dans video-dates.json.
 export const videos = [
   {
+    id: 'g_GDhY4Dh34',
+    title: 'Les Calanques, un paradis contaminé — ARTE Regards',
+    description: 'Reportage ARTE Regards avec Team Oxygen : dépollution au Frioul et aux Goudes',
+  },
+  {
     id: 'BoqO1LVcx5A',
     title: 'Court-métrage Fondation Green-Got — Sous la Méditerranée',
     description: 'Court-métrage documentaire produit par la Fondation Green-Got, tourné en apnée au large de Marseille avec Karim Saari',

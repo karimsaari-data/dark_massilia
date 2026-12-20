@@ -30,6 +30,7 @@ const Arte           = lazy(() => import('./pages/Arte'));
 const EchappeesBelles = lazy(() => import('./pages/EchappeesBelles'));
 const GreenGot        = lazy(() => import('./pages/GreenGot'));
 const Meduses    = lazy(() => import('./pages/Meduses'));
+const ArteCalanques = lazy(() => import('./pages/ArteCalanques'));
 const Oxygene    = lazy(() => import('./pages/Oxygene'));
 const Sources    = lazy(() => import('./pages/Sources'));
 const Carte      = lazy(() => import('./pages/Carte'));
@@ -92,6 +93,7 @@ function renderSharedRoutes() {
     <Route key="arte" path="sauver-marseille-documentaire-arte" element={<Arte />} />,
     <Route key="echappees" path="echappees-belles-bouches-du-rhone" element={<EchappeesBelles />} />,
     <Route key="green-got" path="court-metrage-green-got-mediterranee" element={<GreenGot />} />,
+    <Route key="arte-calanques" path="calanques-paradis-contamine-documentaire-arte" element={<ArteCalanques />} />,
     <Route key="meduses" path="meduses-souveraines-oceans-documentaire-arte" element={<Meduses />} />,
     <Route key="oxygene" path="oxygene-documentaire-depollution-mediterranee" element={<Oxygene />} />,
     <Route key="sources" path="donnees-scientifiques" element={<Sources />} />,

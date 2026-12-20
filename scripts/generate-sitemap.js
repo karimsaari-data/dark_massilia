@@ -53,6 +53,7 @@ const STATIC_PAGES = [
   { path: '/local-guide-marseille',                        priority: '0.7', changefreq: 'monthly', lastmod: '2026-03-15'  },
   { path: '/les-francais-yann-arthus-bertrand',            priority: '0.7', changefreq: 'yearly',  lastmod: '2024-11-01'  },
   { path: '/sauver-marseille-documentaire-arte',           priority: '0.6', changefreq: 'yearly',  lastmod: '2023-06-01'  },
+  { path: '/calanques-paradis-contamine-documentaire-arte', priority: '0.7', changefreq: 'yearly', lastmod: '2026-12-20' },
   { path: '/meduses-souveraines-oceans-documentaire-arte', priority: '0.6', changefreq: 'yearly',  lastmod: '2024-03-01'  },
   { path: '/court-metrage-green-got-mediterranee',         priority: '0.7', changefreq: 'yearly',  lastmod: '2026-06-11'  },
   { path: '/oxygene-documentaire-depollution-mediterranee', priority: '0.7', changefreq: 'yearly', lastmod: '2026-07-01'  },

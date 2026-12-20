@@ -49,6 +49,7 @@ function inferPageType(url) {
   if ([
     '/videos',
     '/sauver-marseille-documentaire-arte',
+    '/calanques-paradis-contamine-documentaire-arte',
     '/meduses-souveraines-oceans-documentaire-arte',
     '/echappees-belles-bouches-du-rhone',
     '/les-francais-yann-arthus-bertrand',

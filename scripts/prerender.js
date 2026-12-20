@@ -54,6 +54,7 @@ const STATIC_ROUTES = [
   '/actualites',
   '/sauver-marseille-documentaire-arte',
   '/echappees-belles-bouches-du-rhone',
+  '/calanques-paradis-contamine-documentaire-arte',
   '/meduses-souveraines-oceans-documentaire-arte',
   '/court-metrage-green-got-mediterranee',
   '/oxygene-documentaire-depollution-mediterranee',

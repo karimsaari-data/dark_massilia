@@ -1,4 +1,26 @@
 {
+  "arteCalanques": {
+    "breadcrumb": "ARTE Regards 2026",
+    "hero_title": "Les Calanques, un paradis contaminé",
+    "hero_subtitle": "ARTE Regards embarque avec Team Oxygen au Frioul et aux Goudes, là où l’héritage industriel et le plastique pèsent sur les Calanques.",
+    "summary_title": "Le reportage",
+    "summary": "Des millions de visiteurs viennent chaque année marcher et se baigner dans le Parc national des Calanques. Peu savent que des déchets industriels toxiques s’y sont accumulés aux XIXe et XXe siècles, au pied des falaises et dans l’eau. Saisi par des riverains, le tribunal administratif a ordonné la dépollution des sites contaminés. Le reportage montre cet héritage et ce que les apnéistes remontent encore sous la surface.",
+    "broadcast": "Reportage de David Strüder pour ARTE Regards, diffusé le 14 décembre 2026.",
+    "operations_title": "Deux opérations filmées sur le terrain",
+    "frioul_title": "Au Frioul : les pneus remontés des fonds",
+    "frioul_text": "Une action collective organisée par l’association Boud’mer, avec l’Association Mer Veille, les Plaisanciers du Frioul (APF) et Team Oxygen, dans le cadre de la régate des Voiles Delachaux. Un volume impressionnant de pneus a été sorti de l’eau.",
+    "frioul_alt": "Pneus et ferraille remontés des fonds du Frioul par les apnéistes — ARTE Regards",
+    "goudes_title": "Aux Goudes : la soupe de plastique",
+    "goudes_text": "Plastiques et macrodéchets piégés contre les roches : l’équipe Team Oxygen les a extraits avec le soutien en mer de Jean-Pierre, le capitaine, et l’aide à terre de Juliette.",
+    "goudes_alt": "Team Oxygen ramasse les déchets plastiques aux Goudes — ARTE Regards",
+    "arte_cta": "Voir le reportage sur arte.tv",
+    "editorial_title": "Au-delà de la carte postale",
+    "editorial_p1": "Ce film montre la beauté du littoral marseillais, mais aussi l’envers du décor : un lourd passé industriel et la réalité de ce que nous trouvons chaque semaine sous la surface.",
+    "editorial_p2": "Merci à David Strüder et aux équipes d’ARTE pour leur regard sans filtre, à Émilie qui a fait le lien entre les associations, aux partenaires et à tous les bénévoles mobilisés.",
+    "img_alt": "Karim Saari, Team Oxygen, dans le reportage ARTE Regards sur les Calanques",
+    "cta_previous": "Le premier ARTE Regards",
+    "videos_cta": "Voir le reportage"
+  },
   "nav": {
     "portfolio": {
       "name": "Portfolio",
@@ -26,6 +48,7 @@
       "videos": { "name": "Vidéos & Documentaires", "hubDesc": "ARTE, M6, France Télévisions, YouTube" },
       "arte": { "name": "ARTE — Sauver Marseille" },
       "meduses": { "name": "ARTE — Méduses" },
+      "arte_calanques": { "name": "ARTE — Paradis contaminé" },
       "echappees": { "name": "Échappées Belles" },
       "green_got": { "name": "Green-Got — Méditerranée" },
       "oxygene": { "name": "Oxygène — Documentaire" },
@@ -76,6 +99,7 @@
     "videos": "Vidéos & Documentaires",
     "arte": "ARTE — Sauver Marseille",
     "meduses": "ARTE — Méduses",
+    "arte_calanques": "ARTE — Paradis contaminé",
     "echappees": "Échappées Belles",
     "blog": "Blog",
     "facebook_group": "Groupe Facebook Calanques",
@@ -427,6 +451,7 @@
     "radio_label": "🎙 Radio",
     "press_label": "📰 Revue de presse",
     "tv_items": {
+      "arte_calanques": {"label":"ARTE Regards","title":"Les Calanques, un paradis contaminé","desc":"Nouveau reportage : dépollution au Frioul et aux Goudes avec Team Oxygen."},
       "echappees": {
         "label": "Spécial Green",
         "title": "Échappées Belles Spécial Green : les Bouches-du-Rhône en action",

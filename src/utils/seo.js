@@ -1122,6 +1122,21 @@ export const SEO_PAGES = {
               position: 1,
               item: {
                 '@type': 'VideoObject',
+                name: 'Les Calanques, un paradis contaminé — ARTE Regards',
+                description: 'Reportage ARTE Regards avec Karim Saari et Team Oxygen.',
+                thumbnailUrl: 'https://img.youtube.com/vi/g_GDhY4Dh34/hqdefault.jpg',
+                uploadDate: '2026-12-15T03:00:04-08:00',
+                embedUrl: 'https://www.youtube.com/embed/g_GDhY4Dh34',
+                url: `${BASE_URL}/calanques-paradis-contamine-documentaire-arte/`,
+                publisher: { '@type': 'Organization', name: 'ARTE' },
+                mentions: { '@id': `${BASE_URL}/#person` },
+              },
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              item: {
+                '@type': 'VideoObject',
                 name: 'Documentaire ARTE — Sauver Marseille (pollution marine)',
                 description:
                   'Documentaire ARTE sur la pollution plastique dans les Calanques de Marseille. Karim Saari et Team Oxygen documentent et nettoient les fonds marins.',
@@ -1136,7 +1151,7 @@ export const SEO_PAGES = {
             },
             {
               '@type': 'ListItem',
-              position: 2,
+              position: 3,
               item: {
                 '@type': 'VideoObject',
                 name: 'Méduses : les souveraines des océans — ARTE Évasion',
@@ -1153,7 +1168,7 @@ export const SEO_PAGES = {
             },
             {
               '@type': 'ListItem',
-              position: 3,
+              position: 4,
               item: {
                 '@type': 'VideoObject',
                 name: 'Échappées Belles — Karim Saari avec Ismaël Khelifa à Marseille',
@@ -1170,7 +1185,7 @@ export const SEO_PAGES = {
             },
             {
               '@type': 'ListItem',
-              position: 4,
+              position: 5,
               item: {
                 '@type': 'VideoObject',
                 name: 'TF1 — Le scandale des décharges sauvages dans les calanques marseillaises',
@@ -1186,7 +1201,7 @@ export const SEO_PAGES = {
             },
             {
               '@type': 'ListItem',
-              position: 5,
+              position: 6,
               item: {
                 '@type': 'VideoObject',
                 name: "TF1 — Grève des éboueurs à Marseille : des craintes pour l'environnement",
@@ -1202,7 +1217,7 @@ export const SEO_PAGES = {
             },
             {
               '@type': 'ListItem',
-              position: 6,
+              position: 7,
               item: {
                 '@type': 'VideoObject',
                 name: 'La Provence — Marseille : 1,4 tonne de déchets sortie des eaux du Frioul',
@@ -1442,6 +1457,34 @@ export const SEO_PAGES = {
           image: `${BASE_URL}/images/échappée_verte_0.jpg`,
           publisher: { '@type': 'Organization', name: 'France Télévisions', url: 'https://www.france.tv' },
           about: { '@id': `${BASE_URL}/#person` },
+          mentions: { '@id': `${BASE_URL}/#person` },
+        },
+      ],
+    },
+  },
+  '/calanques-paradis-contamine-documentaire-arte': {
+    title: 'Les Calanques, un paradis contaminé — ARTE Regards',
+    description:
+      'Reportage ARTE Regards 2026 : déchets industriels et plastique dans les Calanques de Marseille. Dépollution au Frioul et aux Goudes avec Team Oxygen.',
+    keywords: 'les calanques un paradis contaminé, arte regards calanques, karim saari arte, dépollution frioul goudes',
+    canonical: `${BASE_URL}/calanques-paradis-contamine-documentaire-arte`,
+    image: `${BASE_URL}/images/arte-regards-calanques-paradis-contamine-partage.jpg`,
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        breadcrumb('ARTE Regards 2026', '/calanques-paradis-contamine-documentaire-arte'),
+        PERSON_SCHEMA,
+        {
+          '@type': 'VideoObject',
+          name: 'Les Calanques, un paradis contaminé — ARTE Regards',
+          description: 'Reportage ARTE Regards sur la pollution des Calanques de Marseille, avec Karim Saari et Team Oxygen.',
+          thumbnailUrl: 'https://img.youtube.com/vi/g_GDhY4Dh34/hqdefault.jpg',
+          uploadDate: '2026-12-15T03:00:04-08:00',
+          duration: 'PT30M24S',
+          embedUrl: 'https://www.youtube.com/embed/g_GDhY4Dh34',
+          contentUrl: 'https://www.youtube.com/watch?v=g_GDhY4Dh34',
+          url: `${BASE_URL}/calanques-paradis-contamine-documentaire-arte`,
+          publisher: { '@type': 'Organization', name: 'ARTE', url: 'https://www.arte.tv' },
           mentions: { '@id': `${BASE_URL}/#person` },
         },
       ],

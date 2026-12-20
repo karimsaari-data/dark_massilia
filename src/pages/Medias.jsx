@@ -231,6 +231,33 @@ const Medias = () => {
             variants={STAGGER_CONTAINER}
             className="grid grid-cols-1 md:grid-cols-3 gap-8"
           >
+            {/* ARTE Regards 2026 — Les Calanques, un paradis contaminé */}
+            <motion.div {...cardHover} variants={FADE_IN_UP}>
+              <Link to="/calanques-paradis-contamine-documentaire-arte" className="glass-strong rounded-xl overflow-hidden border border-white/10 hover:border-ocean-teal/50 transition-all duration-300 group block h-full">
+                <div className="relative aspect-video bg-black overflow-hidden">
+                  <img src="/images/arte-regards-calanques-paradis-contamine-team-oxygen-goudes_800w.webp" alt="ARTE Regards — Les Calanques, un paradis contaminé, avec Team Oxygen" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center group-hover:bg-ocean-teal/40 group-hover:border-ocean-teal/50 transition-all duration-300">
+                      <Play className="w-7 h-7 text-white ml-1" fill="white" />
+                    </div>
+                  </div>
+                </div>
+                <div className="p-6 flex items-center justify-between">
+                  <div>
+                    <div className="mb-3 bg-white/90 rounded px-2 py-1 inline-block">
+                      <img src="/images/Partenaires/svg/Arte-Logo.svg" alt="ARTE" className="h-5 w-auto max-w-[72px]" loading="lazy" />
+                    </div>
+                    <p className="text-xs text-text-muted mb-1">14 déc. 2026</p>
+                    <p className="text-xs uppercase tracking-widest text-ocean-teal font-semibold mb-1">ARTE Regards</p>
+                    <h3 className="text-lg font-bold text-white group-hover:text-ocean-teal transition-colors">{t('medias.tv_items.arte_calanques.title')}</h3>
+                    <p className="text-sm text-gray-400 mt-2 leading-snug">{t('medias.tv_items.arte_calanques.desc')}</p>
+                  </div>
+                  <ArrowLeft className="w-5 h-5 rotate-180 text-gray-400 group-hover:text-ocean-teal group-hover:translate-x-1 transition-all flex-shrink-0 ml-4" />
+                </div>
+              </Link>
+            </motion.div>
+
             {/* Échappées Belles — Spéciale Verte (rediffusion récente, en premier) */}
             <motion.div {...cardHover} variants={FADE_IN_UP}>
               <Link

@@ -29,6 +29,7 @@ import Arte           from './pages/Arte';
 import EchappeesBelles from './pages/EchappeesBelles';
 import GreenGot        from './pages/GreenGot';
 import Meduses         from './pages/Meduses';
+import ArteCalanques   from './pages/ArteCalanques';
 import Oxygene         from './pages/Oxygene';
 import Sources    from './pages/Sources';
 // CarteSSR = version sans Leaflet (pas de window en Node)
@@ -81,6 +82,7 @@ export function render(url) {
             <Route path="sauver-marseille-documentaire-arte" element={<Arte />} />
             <Route path="echappees-belles-bouches-du-rhone"  element={<EchappeesBelles />} />
             <Route path="court-metrage-green-got-mediterranee" element={<GreenGot />} />
+            <Route path="calanques-paradis-contamine-documentaire-arte" element={<ArteCalanques />} />
             <Route path="meduses-souveraines-oceans-documentaire-arte" element={<Meduses />} />
             <Route path="oxygene-documentaire-depollution-mediterranee" element={<Oxygene />} />
             <Route path="donnees-scientifiques"              element={<Sources />} />

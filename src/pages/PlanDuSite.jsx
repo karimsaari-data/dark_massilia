@@ -45,6 +45,7 @@ const SECTIONS = [
     pages: [
       { to: '/videos',                                       text: 'Vidéos & Documentaires' },
       { to: '/sauver-marseille-documentaire-arte',           text: 'ARTE — Sauver Marseille' },
+      { to: '/calanques-paradis-contamine-documentaire-arte', text: 'ARTE — Les Calanques, un paradis contaminé' },
       { to: '/meduses-souveraines-oceans-documentaire-arte', text: 'ARTE — Méduses souveraines des océans' },
       { to: '/echappees-belles-bouches-du-rhone',            text: 'Échappées Belles — France 5' },
       { to: '/court-metrage-green-got-mediterranee',         text: 'Green-Got — Court-métrage Méditerranée' },
